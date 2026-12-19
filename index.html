@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Panel Gambar</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-grid"></div>
+    <div class="topbar-content">
+      <span class="title">PANEL GAMBAR</span>
+      <span class="subtitle">Trace &middot; Align &middot; Pattern &middot; Fit to Artboard <span class="ver-tag">build 2025-10-06-1</span></span>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="card">
+      <div class="card-head">
+        <span class="dot"></span>
+        <h2>Image Trace</h2>
+      </div>
+      <div class="card-body">
+        <div class="field-row">
+          <select id="presetSelect" class="select"></select>
+          <button id="btnRefreshPresets" class="icon-btn" title="Muat ulang daftar preset">&#8635;</button>
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="chkExpand" />
+          <span>Expand setelah trace</span>
+        </label>
+        <button id="btnTrace" class="btn btn-primary">Terapkan ke Seleksi</button>
+
+        <div class="trace-manage">
+          <button id="btnToggleManage" type="button" class="link-btn">
+            <span id="toggleManageArrow">&#9656;</span> Kelola Template Trace
+          </button>
+
+          <div id="manageBox" class="manage-box" hidden>
+            <div class="manage-sub-head">
+              <span>Template aktif</span>
+              <span class="hint" id="activeCountHint">0</span>
+            </div>
+            <div class="preset-check-list" id="activePresetList"></div>
+            <div class="manage-actions">
+              <button id="btnSelectAllActive" type="button" class="tiny-btn">Pilih Semua</button>
+              <button id="btnClearAllActive" type="button" class="tiny-btn">Batal Pilih</button>
+              <button id="btnDeleteSelected" type="button" class="btn btn-danger">Hapus Template Terpilih</button>
+            </div>
+            <p class="manage-hint">Hanya menyembunyikan dari daftar panel ini &ndash; preset asli di Illustrator tidak berubah.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <span class="dot"></span>
+        <h2>Fit to Artboard</h2>
+      </div>
+      <div class="card-body">
+        <div class="segmented" id="fitMode">
+          <button class="segment active" data-value="fit">Proporsi</button>
+          <button class="segment" data-value="shrink" title="Jaga proporsi, tapi disusutkan sedikit biar ada jarak dari tepi artboard">Susut</button>
+          <button class="segment" data-value="stretch">Isi Penuh</button>
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="chkOwnArtboard" checked />
+          <span>Pakai artboard masing-masing objek</span>
+        </label>
+        <button id="btnFit" class="btn btn-primary">Terapkan Fit</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <span class="dot"></span>
+        <h2>Align</h2>
+        <span class="hint">multi objek</span>
+      </div>
+      <div class="card-body">
+        <div class="align-grid">
+          <button class="align-btn" data-mode="left" title="Rata Kiri">
+            <svg viewBox="0 0 24 24"><line x1="4" y1="3" x2="4" y2="21"/><rect x="7" y="5" width="13" height="4"/><rect x="7" y="11" width="8" height="4"/><rect x="7" y="17" width="10" height="4"/></svg>
+          </button>
+          <button class="align-btn" data-mode="hcenter" title="Rata Tengah Horizontal">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="3" x2="12" y2="21"/><rect x="5.5" y="5" width="13" height="4"/><rect x="8" y="11" width="8" height="4"/><rect x="6.5" y="17" width="11" height="4"/></svg>
+          </button>
+          <button class="align-btn" data-mode="right" title="Rata Kanan">
+            <svg viewBox="0 0 24 24"><line x1="20" y1="3" x2="20" y2="21"/><rect x="4" y="5" width="13" height="4"/><rect x="9" y="11" width="8" height="4"/><rect x="7" y="17" width="10" height="4"/></svg>
+          </button>
+          <button class="align-btn" data-mode="top" title="Rata Atas">
+            <svg viewBox="0 0 24 24"><line x1="3" y1="4" x2="21" y2="4"/><rect x="5" y="7" width="4" height="13"/><rect x="11" y="7" width="4" height="8"/><rect x="17" y="7" width="4" height="10"/></svg>
+          </button>
+          <button class="align-btn" data-mode="vcenter" title="Rata Tengah Vertikal">
+            <svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><rect x="5" y="5.5" width="4" height="13"/><rect x="11" y="8" width="4" height="8"/><rect x="17" y="6.5" width="4" height="11"/></svg>
+          </button>
+          <button class="align-btn" data-mode="bottom" title="Rata Bawah">
+            <svg viewBox="0 0 24 24"><line x1="3" y1="20" x2="21" y2="20"/><rect x="5" y="4" width="4" height="13"/><rect x="11" y="9" width="4" height="8"/><rect x="17" y="7" width="4" height="10"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <span class="dot"></span>
+        <h2>Buat Pattern dari Objek</h2>
+        <span class="hint">1 objek &rarr; ubin berulang</span>
+      </div>
+      <div class="card-body">
+        <div class="pattern-tpl-list" id="patternTplList"></div>
+
+        <div class="segmented" id="patSizeMode">
+          <button class="segment active" data-value="auto" title="Ukuran ubin dihitung otomatis dari lebar artboard & jumlah kolom">Otomatis (isi artboard)</button>
+          <button class="segment" data-value="original" title="Pakai ukuran objek asli x skala">Ukuran asli</button>
+        </div>
+        <p class="manage-hint" id="patSizeHint">Cukup tentukan jumlah kolom &ndash; ukuran ubin & jumlah baris dihitung otomatis supaya pas di artboard, seberapapun besar objek/grup yang dipilih.</p>
+
+        <div class="field-row">
+          <label class="mini-label">Kolom
+            <input type="number" id="patCols" class="number-input" min="1" max="30" value="3" />
+          </label>
+          <label class="mini-label">Baris
+            <input type="number" id="patRows" class="number-input" min="1" max="30" value="3" disabled />
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="mini-label">Jarak antar ubin (pt)
+            <input type="number" id="patGutter" class="number-input" min="0" value="0" />
+          </label>
+          <label class="mini-label" id="patMarginWrap">Margin tepi artboard (pt)
+            <input type="number" id="patMargin" class="number-input" min="0" value="10" />
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="mini-label">Skala ubin dalam sel (%)
+            <input type="number" id="patScale" class="number-input" min="1" value="100" />
+          </label>
+        </div>
+
+        <button id="btnPatternApply" class="btn btn-primary">Buat Pattern dari Seleksi</button>
+
+        <div class="mini-divider"><span>Align cepat (hasil pattern)</span></div>
+
+        <div class="align-grid align-grid-compact" id="patternAlignGrid">
+          <button class="align-btn" data-mode="left" title="Rata Kiri">
+            <svg viewBox="0 0 24 24"><line x1="4" y1="3" x2="4" y2="21"/><rect x="7" y="5" width="13" height="4"/><rect x="7" y="11" width="8" height="4"/><rect x="7" y="17" width="10" height="4"/></svg>
+          </button>
+          <button class="align-btn" data-mode="hcenter" title="Rata Tengah Horizontal">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="3" x2="12" y2="21"/><rect x="5.5" y="5" width="13" height="4"/><rect x="8" y="11" width="8" height="4"/><rect x="6.5" y="17" width="11" height="4"/></svg>
+          </button>
+          <button class="align-btn" data-mode="right" title="Rata Kanan">
+            <svg viewBox="0 0 24 24"><line x1="20" y1="3" x2="20" y2="21"/><rect x="4" y="5" width="13" height="4"/><rect x="9" y="11" width="8" height="4"/><rect x="7" y="17" width="10" height="4"/></svg>
+          </button>
+          <button class="align-btn" data-mode="top" title="Rata Atas">
+            <svg viewBox="0 0 24 24"><line x1="3" y1="4" x2="21" y2="4"/><rect x="5" y="7" width="4" height="13"/><rect x="11" y="7" width="4" height="8"/><rect x="17" y="7" width="4" height="10"/></svg>
+          </button>
+          <button class="align-btn" data-mode="vcenter" title="Rata Tengah Vertikal">
+            <svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><rect x="5" y="5.5" width="4" height="13"/><rect x="11" y="8" width="4" height="8"/><rect x="17" y="6.5" width="4" height="11"/></svg>
+          </button>
+          <button class="align-btn" data-mode="bottom" title="Rata Bawah">
+            <svg viewBox="0 0 24 24"><line x1="3" y1="20" x2="21" y2="20"/><rect x="5" y="4" width="4" height="13"/><rect x="11" y="9" width="4" height="8"/><rect x="17" y="7" width="4" height="10"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <span class="dot"></span>
+        <h2>Susun Grid ke Artboard</h2>
+        <span class="hint">banyak gambar &rarr; banyak artboard</span>
+      </div>
+      <div class="card-body">
+        <div class="grid-tpl-list" id="gridTplList"></div>
+
+        <div class="field-row">
+          <label class="mini-label">Kolom
+            <input type="number" id="gridCols" class="number-input" min="1" max="12" value="2" />
+          </label>
+          <label class="mini-label">Baris
+            <input type="number" id="gridRows" class="number-input" min="1" max="12" value="2" />
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="mini-label">Jarak antar gambar (pt)
+            <input type="number" id="gridGutter" class="number-input" min="0" value="10" />
+          </label>
+          <label class="mini-label">Margin tepi artboard (pt)
+            <input type="number" id="gridMargin" class="number-input" min="0" value="10" />
+          </label>
+        </div>
+
+        <div class="segmented" id="gridFitMode">
+          <button class="segment active" data-value="fit">Proporsi</button>
+          <button class="segment" data-value="shrink" title="Jaga proporsi, tapi disusutkan sedikit biar ada jarak dari tepi sel">Susut</button>
+          <button class="segment" data-value="stretch">Isi Penuh</button>
+        </div>
+
+        <label class="mini-label full">Urutan gambar
+          <select id="gridOrder" class="select">
+            <option value="position">Otomatis (posisi kiri-atas &rarr; kanan-bawah)</option>
+            <option value="selection">Urutan seleksi asli</option>
+          </select>
+        </label>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="chkAutoCreateArtboard" checked />
+          <span>Buat artboard baru otomatis kalau kurang</span>
+        </label>
+
+        <button id="btnGridApply" class="btn btn-primary">Terapkan Grid ke Artboard</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="status" class="status">Siap.</footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

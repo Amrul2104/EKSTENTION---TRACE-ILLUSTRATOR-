@@ -1,0 +1,550 @@
+:root {
+  --bg-app: #10141a;
+  --bg-panel: #171d25;
+  --bg-panel-alt: #1e2630;
+  --border: #2b3542;
+  --text-primary: #e7ebf0;
+  --text-muted: #8b96a5;
+  --accent: #d7a34c;
+  --accent-soft: rgba(215, 163, 76, 0.14);
+  --accent-strong: #f0be6c;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 12px;
+}
+
+.topbar {
+  position: relative;
+  padding: 16px 14px 14px;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.topbar-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 14px 14px;
+  opacity: 0.25;
+  mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+.topbar-content { position: relative; display: flex; flex-direction: column; gap: 2px; }
+
+.title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent-strong);
+}
+
+.subtitle {
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.ver-tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 5px;
+  font-size: 8.5px;
+  letter-spacing: 0.02em;
+  border-radius: 3px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  vertical-align: middle;
+}
+
+main { padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+
+.card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-panel-alt);
+}
+
+.card-head h2 {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.card-head .hint {
+  margin-left: auto;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.card-body { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+
+.field-row { display: flex; gap: 6px; }
+
+.select {
+  flex: 1;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 8px;
+  font-size: 11.5px;
+}
+
+.icon-btn {
+  width: 30px;
+  background: var(--bg-app);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.icon-btn:hover { color: var(--accent-strong); border-color: var(--accent); }
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-row input { accent-color: var(--accent); }
+
+.btn {
+  border: none;
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #1a1305;
+}
+
+.btn-primary:hover { background: var(--accent-strong); }
+
+.align-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.align-btn {
+  aspect-ratio: 1;
+  background: var(--bg-app);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+.align-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+.align-btn svg {
+  width: 100%;
+  height: 100%;
+  fill: var(--text-muted);
+  stroke: none;
+}
+
+.align-btn:hover svg { fill: var(--accent-strong); }
+
+.align-btn line {
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  opacity: 0.8;
+}
+
+.segmented {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.segment {
+  flex: 1;
+  background: var(--bg-app);
+  color: var(--text-muted);
+  border: none;
+  padding: 7px 3px;
+  font-size: 10.5px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.segment + .segment { border-left: 1px solid var(--border); }
+
+.segment.active {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.status {
+  padding: 9px 14px;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  background: var(--bg-panel);
+}
+
+.status.ok { color: #7fd8a8; }
+.status.warn { color: #e2a15f; }
+
+/* --- Buat Pattern dari Objek --- */
+
+.pattern-tpl-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
+  gap: 6px;
+}
+
+.pattern-tpl {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-app);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 4px 5px;
+  cursor: pointer;
+}
+
+.pattern-tpl:hover { border-color: var(--accent); }
+
+.pattern-tpl.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.pattern-tpl-preview {
+  width: 36px;
+  height: 30px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 2px;
+  background: #ffffff;
+  border-radius: 2px;
+  padding: 3px;
+}
+
+/* Ikon segitiga (bukan kotak polos) supaya arah mirror/rotasi tiap
+   template kelihatan jelas dari bentuknya - bukan cuma warna. */
+.pattern-tpl-cell {
+  background: #1a1305;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.pattern-tpl.active .pattern-tpl-cell { background: var(--accent-strong); }
+
+.pattern-tpl-label {
+  font-size: 8.5px;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.25;
+}
+
+.pattern-tpl.active .pattern-tpl-label { color: var(--accent-strong); }
+
+/* Preview khusus untuk template "Susun Bata" - baris genap digeser
+   sedikit ke kanan supaya polanya kelihatan seperti susunan bata. */
+.pattern-tpl-preview-brick {
+  width: 36px;
+  height: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+  border-radius: 2px;
+  padding: 3px;
+  overflow: hidden;
+}
+
+.pattern-brick-row {
+  display: flex;
+  gap: 2px;
+}
+
+.pattern-brick-row.shift { margin-left: 6px; }
+
+.pattern-brick {
+  flex: 1;
+  height: 5px;
+  background: #1a1305;
+  border-radius: 1px;
+}
+
+.pattern-tpl.active .pattern-brick { background: var(--accent-strong); }
+
+/* Garis pemisah kecil dengan label di tengah, dipakai sebelum baris
+   "Align cepat" di kartu Pattern. */
+.mini-divider {
+  display: flex;
+  align-items: center;
+  font-size: 9.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.mini-divider::before,
+.mini-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.mini-divider span { padding: 0 8px; white-space: nowrap; }
+
+/* Baris tombol Align versi ringkas (dipakai ulang di kartu Pattern
+   supaya tidak perlu pindah ke kartu Align di atas). Tombolnya memakai
+   class ".align-btn" yang sama persis, jadi otomatis ke-handle oleh
+   initAlignPanel() di main.js tanpa kode tambahan. */
+.align-grid-compact {
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+}
+
+.align-grid-compact .align-btn { padding: 4px; }
+
+/* --- Susun Grid ke Artboard --- */
+
+.grid-tpl-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  gap: 6px;
+}
+
+.grid-tpl {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-app);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 4px 5px;
+  cursor: pointer;
+}
+
+.grid-tpl:hover { border-color: var(--accent); }
+
+.grid-tpl.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.grid-tpl-preview {
+  width: 36px;
+  height: 30px;
+  display: grid;
+  gap: 2px;
+  background: #ffffff;
+  border-radius: 2px;
+  padding: 3px;
+}
+
+.grid-tpl-preview span {
+  background: #1a1305;
+  border-radius: 1px;
+}
+
+.grid-tpl.active .grid-tpl-preview span { background: var(--accent-strong); }
+
+.grid-tpl-label {
+  font-size: 9px;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.25;
+}
+
+.grid-tpl.active .grid-tpl-label { color: var(--accent-strong); }
+
+.mini-label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.mini-label.full { width: 100%; }
+
+.number-input {
+  background: var(--bg-app);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 8px;
+  font-size: 11.5px;
+  width: 100%;
+}
+
+/* --- Kelola Template Image Trace (hapus dari daftar panel) --- */
+
+.trace-manage {
+  border-top: 1px dashed var(--border);
+  padding-top: 8px;
+  margin-top: 2px;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--accent-strong);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.link-btn:hover { color: var(--accent); }
+
+.manage-box {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.manage-hint {
+  margin: 2px 0 0;
+  font-size: 9.5px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.manage-sub-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.manage-sub-head .hint {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.preset-check-list {
+  max-height: 108px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-app);
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.preset-check-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: var(--text-primary);
+  padding: 4px 5px;
+  border-radius: 4px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.preset-check-row:hover { background: var(--accent-soft); }
+
+.preset-check-row input { accent-color: var(--accent); flex-shrink: 0; }
+
+.preset-check-row span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preset-check-empty {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  padding: 6px 5px;
+  font-style: italic;
+}
+
+.manage-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tiny-btn {
+  background: var(--bg-app);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 5px 8px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.tiny-btn:hover { color: var(--accent-strong); border-color: var(--accent); }
+
+.manage-actions .btn {
+  flex: 1;
+  min-width: 140px;
+}
+
+.btn-danger {
+  background: #b64b3f;
+  color: #fdece9;
+}
+
+.btn-danger:hover { background: #cc5847; }
+
+.number-input:disabled { opacity: 0.45; cursor: not-allowed; }
+#patSizeMode .segment { white-space: normal; line-height: 1.25; }
